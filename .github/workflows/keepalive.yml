@@ -1,0 +1,19 @@
+name: Keep Render service awake
+
+on:
+  schedule:
+    # GitHub may delay scheduled runs by a few minutes; every 5 min keeps
+    # the Render free instance inside its 15-minute idle window.
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping /api/health
+        run: |
+          curl -fsS --max-time 60 https://quizverse-qazaqstan.onrender.com/api/health \
+            && echo "service is awake" \
+            || echo "ping failed (service may still be starting)"
