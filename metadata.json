@@ -1,0 +1,6 @@
+{
+  "name": "QuizVerse Qazaqstan",
+  "description": "Қазақ тілі мен мектеп пәндеріне арналған интерактивті викторина, Kahoot live-ойын және басқатырғыш платформасы.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
